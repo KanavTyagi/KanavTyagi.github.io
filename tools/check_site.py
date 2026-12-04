@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "404.html"] + [f"projects/{s}.html" for s in ("crane", "xm23", "robo-heist", "lice", "coral")]
+PAGES = ["index.html", "404.html"] + [f"projects/{s}.html" for s in ("crane", "xm23", "robo-heist", "lice", "coral", "calibration-db")]
 RELEASE = "--release" in sys.argv
 
 ALLOWED_HOSTS = {"gc.zgo.at", "kanavtyagi.goatcounter.com", "www.youtube.com", "i.ytimg.com",
@@ -156,8 +156,8 @@ def test_entries_have_links():
     if not proj:
         return "no #projects"
     entries = proj[0].find_all(lambda n: "entry" in n.classes)
-    if len(entries) != 5:
-        return f"{len(entries)} .entry elements in #projects (want 5)"
+    if len(entries) != 6:
+        return f"{len(entries)} .entry elements in #projects (want 6)"
     bad = [e.attrs.get("id") for e in entries
            if not e.find_all(lambda n: n.tag == "a" and re.fullmatch(r"projects/[a-z0-9-]+\.html", n.attrs.get("href") or ""))]
     return f"entries without detail link: {bad}" if bad else None
