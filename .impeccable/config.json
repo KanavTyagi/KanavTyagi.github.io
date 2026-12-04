@@ -8,6 +8,24 @@
         "value": "fraunces",
         "createdAt": "2026-11-24T14:39:47.145Z",
         "reason": "user approved: graphite notebook design spec (docs/superpowers/specs/2026-11-23-graphite-notebook-redesign-design.md) names Fraunces as the display face"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "projects/calibration-db.html"
+        ],
+        "createdAt": "2026-12-04T16:37:53.928Z",
+        "reason": "Claude: file contains no .led element or animation; match is a false positive"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "projects/coral.html"
+        ],
+        "createdAt": "2026-12-04T16:37:54.140Z",
+        "reason": "Claude: file contains no .led element or animation; match is a false positive"
       }
     ]
   }

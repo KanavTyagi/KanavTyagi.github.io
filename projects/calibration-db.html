@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calibration &amp; Test Bench Database | Kanav Tyagi</title>
+  <meta name="description" content="A Microsoft Access database for an electronics test floor. It tracks instruments, calibrations, repairs and bench assignments, and works out which instruments can be used right now and which test benches are ready.">
+  <meta name="theme-color" content="#eef2ea">
+  <link rel="stylesheet" href="../notebook.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.html" class="site-name">Kanav Tyagi</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../index.html#projects">all projects</a>
+      <a href="../Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-project" data-goatcounter-title="Resume download (project page)">resume</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="proj-hero">
+    <div class="crumb"><a href="../index.html#p-caldb">&larr; Back to projects</a></div>
+    <h1>Calibration &amp; Test Bench Database</h1>
+    <div class="meta">Sep 2026 – Dec 2026 · Dalhousie University, IENG 3316 · Three-person team<span class="badge">In progress</span></div>
+    <table class="spec"><tr><th scope="row">Tool</th><td>Microsoft Access</td></tr><tr><th scope="row">Schema</th><td>8 tables, 4NF</td></tr><tr><th scope="row">Logic</th><td>11 queries, data macros</td></tr><tr><th scope="row">Output</th><td>7 forms, 7 reports</td></tr></table>
+    <p class="overview">A database for an electronics test floor. It tracks every oscilloscope, multimeter and power supply: when it was calibrated, whether it is waiting for repair, and which test bench it sits on. From that it works out which instruments can be used right now and whether each bench is ready before testing starts.</p>
+  </div>
+
+  <section class="block">
+    <div class="page-head"><h2>The problem</h2></div>
+    <p>On a co-op work term I was the one setting up a test bench, and halfway through I found that one of the instruments was past its calibration date. Testing waited while I hunted for a replacement. Locations, calibration dates and repair notes all lived in different places, so nobody could quickly say whether an instrument was safe to use. That became our project.</p>
+  </section>
+
+  <section class="block" aria-labelledby="how-h">
+    <div class="page-head"><h2 id="how-h">How it decides</h2></div>
+    <p>Nothing that changes over time is stored. &ldquo;Overdue&rdquo; is not a field; it is worked out from the due date every time a report opens, so it can never go stale.</p>
+    <figure class="diagram">
+      <div class="diagram-scroll">
+      <svg viewBox="0 0 820 250" role="img" aria-labelledby="dg-t dg-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="dg-t">Query chain</title>
+        <desc id="dg-d">Three building-block queries, latest calibration, active assignment and open corrective maintenance, feed the instrument status query. Instrument status feeds the bench requirement check, which feeds bench readiness. Instrument status also feeds the calibration due list.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="ah"/></marker>
+        </defs>
+        <g class="n"><rect x="20" y="20" width="170" height="56" rx="3"/><text x="105" y="44">Latest calibration</text><text class="sub" x="105" y="63">newest per instrument</text></g>
+        <g class="n"><rect x="20" y="97" width="170" height="56" rx="3"/><text x="105" y="121">Active assignment</text><text class="sub" x="105" y="140">which bench, now</text></g>
+        <g class="n"><rect x="20" y="174" width="170" height="56" rx="3"/><text x="105" y="198">Open corrective</text><text class="sub" x="105" y="217">unfinished repairs</text></g>
+        <g class="n safety"><rect x="250" y="91" width="170" height="68" rx="3"/><text x="335" y="119">Instrument status</text><text class="sub" x="335" y="139">usable? where?</text></g>
+        <g class="n"><rect x="470" y="97" width="150" height="56" rx="3"/><text x="545" y="121">Requirement check</text><text class="sub" x="545" y="140">needed vs usable</text></g>
+        <g class="n out"><rect x="660" y="97" width="140" height="56" rx="3"/><text x="730" y="121">Bench readiness</text><text class="sub" x="730" y="140">Ready / Not Ready</text></g>
+        <g class="n out"><rect x="470" y="184" width="150" height="50" rx="3"/><text x="545" y="214">Calibration due</text></g>
+        <g class="w">
+          <path d="M190 48H220V112H248" marker-end="url(#ah)"/>
+          <path d="M190 125H248" marker-end="url(#ah)"/>
+          <path d="M190 202H220V138H248" marker-end="url(#ah)"/>
+          <path d="M420 125H468" marker-end="url(#ah)"/>
+          <path d="M620 125H658" marker-end="url(#ah)"/>
+          <path d="M335 159V209H468" marker-end="url(#ah)"/>
+        </g>
+      </svg>
+      </div>
+      <figcaption class="caption">every answer is recalculated from today&#39;s date</figcaption>
+    </figure>
+
+    <table class="tasks">
+      <caption>An instrument is usable only if all four hold</caption>
+      <thead><tr><th scope="col">Check</th><th scope="col">Blocks it when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Condition</th><td>It is anything but Serviceable (Needs Repair, Quarantined, Retired)</td></tr>
+        <tr><th scope="row">Latest calibration</th><td>The newest calibration result is Fail</td></tr>
+        <tr><th scope="row">Repairs</th><td>A corrective maintenance job is still open</td></tr>
+        <tr><th scope="row">Due date</th><td>The next due date has passed, unless the instrument is calibration-exempt</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-head">A bench that looks fine but isn&#39;t</h3>
+    <p>Bench TB-02 needs two power supplies, a multimeter, an electronic load and an oscilloscope, and all five are physically sitting on it. A list of what is on the bench would call it ready. The database counts only <em>usable</em> instruments of each type, finds one power supply and the oscilloscope overdue, and reports <strong>Not Ready, short by 2</strong>.</p>
+  </section>
+
+  <section class="block">
+    <div class="page-head"><h2>Testing it to break it</h2></div>
+    <p>We ran challenge tests aimed at the weak spots. Two of them found real problems, and each one changed the design.</p>
+    <table class="tasks">
+      <caption>Challenge tests</caption>
+      <thead><tr><th scope="col">Challenge</th><th scope="col">First result</th><th scope="col">Fix</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Record a calibration as Fail</th><td>The instrument still showed as available and its bench as Ready</td><td>Usability now checks the latest result; retest passed</td></tr>
+        <tr><th scope="row">Two past assignments with overlapping dates</th><td>Accepted: one instrument on two benches at once</td><td>A data macro now rejects overlaps; retest passed</td></tr>
+        <tr><th scope="row">Due yesterday, today, +30 and +31 days</th><td>Correct at every boundary</td><td>None needed</td></tr>
+      </tbody>
+    </table>
+    <p>Scripted checks also confirm that bad entries are rejected, valid ones save, and the queries give the expected answers on a sample data set of 24 instruments and 59 calibrations. Hand testing by the group is still under way.</p>
+  </section>
+
+  <section class="block">
+    <div class="page-head"><h2>Who did what</h2></div>
+    <p class="credit">A three-person course project in Design of Information Management Systems. We designed the schema together, and the Access application was built from that design with an AI coding assistant (Claude Code). The group checks and signs off on everything it produced.</p>
+    <h3 class="sub-head">My part</h3>
+    <ul class="built">
+      <li>The problem itself, from setting up test benches on co-op.</li>
+      <li>The schema and normalization: six main tables plus two junction tables, one for assignment history (so moving an instrument never erases where it was) and one for what each bench requires, argued to fourth normal form.</li>
+      <li>Testing, including running the challenge tests above that caught the failed-calibration and overlapping-assignment gaps.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="page-head"><h2>Tools &amp; tech</h2></div>
+    <div class="tools"><span>Microsoft Access</span><span>SQL queries</span><span>Relational design</span><span>Normalization (4NF)</span><span>Data macros</span><span>Test design</span></div>
+  </section>
+
+  <nav class="pager" aria-label="More projects">
+    <a class="prev" href="coral.html"><small>&larr; Previous</small>Underwater Coral Monitoring Station</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    &copy; 2026 Kanav Tyagi. Plain HTML and CSS: 0 dependencies, 0 warnings.
+  </div>
+</footer>
+
+<script data-goatcounter="https://kanavtyagi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
