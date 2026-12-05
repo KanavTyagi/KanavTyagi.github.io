@@ -26,6 +26,16 @@
         ],
         "createdAt": "2026-12-04T16:37:54.140Z",
         "reason": "Claude: file contains no .led element or animation; match is a false positive"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia mono",
+        "createdAt": "2026-12-05T16:13:56.321Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "monospace\")",
+        "createdAt": "2026-12-05T16:13:56.830Z"
       }
     ]
   }
