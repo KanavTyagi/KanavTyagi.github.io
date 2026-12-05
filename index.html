@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kanav Tyagi | Portfolio</title>
   <meta name="description" content="Kanav Tyagi, Computer Engineering student at Dalhousie University: embedded systems, firmware, PCB design and power electronics.">
-  <meta name="theme-color" content="#eef2ea">
-  <link rel="stylesheet" href="notebook.css">
+  <meta name="theme-color" content="#1532c4">
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a href="#top" class="site-name">Kanav Tyagi</a>
+    <span class="cat-line"><b>Catalog No. 27</b>Fall/Winter 2026 &middot; embedded, firmware &amp; hardware</span>
+    <a class="order" href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-nav" data-goatcounter-title="Resume download (nav)">Resume</a>
     <nav class="site-nav" aria-label="Sections">
-      <a href="#projects">projects</a>
-      <a href="#experience">experience</a>
-      <a href="#skills">skills</a>
-      <a href="#contact">contact</a>
-      <a href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-nav" data-goatcounter-title="Resume download (nav)">resume</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -30,103 +31,137 @@
     <div class="wrap">
       <div class="hero-text">
         <h1 class="hero-name">Kanav Tyagi</h1>
+        <div class="model"><span>Embedded Engineer</span><b>Model KT-2027</b></div>
         <p class="headline">I build hardware that works.</p>
-        <span class="note ch1 tagline">&hellip;usually on the 3rd revision</span>
+        <span class="tagline">&hellip;usually on the 3rd revision.</span>
         <p class="intro">
           Final-year Computer Engineering student at Dalhousie University. I recently finished an
           Electrical Engineering co-op with the Naval Engineering team at <strong>Leonardo DRS</strong>,
           working on power conversion firmware for naval UPS systems.
         </p>
-        <div class="status" title="Status: open to work"><span class="led"></span><span>Open to new-grad roles &middot; <span class="nowrap">graduating April 2027</span></span></div>
+        <div class="status"><span class="led" aria-hidden="true"></span><span>Open to new-grad roles &middot; <span class="nowrap">graduating April 2027</span></span></div>
         <div class="btns">
-          <a class="btn primary" href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-hero" data-goatcounter-title="Resume download (hero)">Download resume</a>
-          <a class="btn" href="#projects">See the projects</a>
+          <a class="btn primary" href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-hero" data-goatcounter-title="Resume download (hero)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 17.5h14"/></svg>Download resume</a>
+          <a class="btn" href="#projects">Browse the catalog</a>
         </div>
       </div>
-      <div class="hero-figure">
-        <span class="note ch1 note-b">off to the fab &rarr;</span>
-        <figure class="taped printout">
+
+      <div class="cover">
+        <figure class="product" id="cover-board">
           <img src="projects/img/crane-pcb-render.jpg" width="1250" height="1000" alt="3D render of the KiCad layout for the handheld ESP32 crane controller: ESP32 module, direction and e-stop buttons, joystick header">
+          <svg class="leaders" viewBox="0 0 100 112" preserveAspectRatio="none" aria-hidden="true"><polyline data-part="0" points="16,74.5 16,101 10,108.5 10,112"/><polyline data-part="1" points="22,38 22,101 30,108.5 30,112"/><polyline data-part="2" points="29.5,83 29.5,101 50,108.5 50,112"/><polyline data-part="3" points="53,36 53,101 70,108.5 70,112"/><polyline data-part="4" points="75,31.5 75,101 90,108.5 90,112"/></svg>
+          <button type="button" class="hot" style="--x:16%;--y:74.5%;--i:0" data-part="0" aria-describedby="part-0">1<span class="tag" role="tooltip"><b>Status LED (D1)</b>Shows the remote&#39;s state.</span></button>
+          <button type="button" class="hot" style="--x:22%;--y:38%;--i:1" data-part="1" aria-describedby="part-1">2<span class="tag" role="tooltip"><b>ESP32 module (U1)</b>Runs the remote and sends commands to the crane over ESP-NOW.</span></button>
+          <button type="button" class="hot" style="--x:29.5%;--y:83%;--i:2" data-part="2" aria-describedby="part-2">3<span class="tag" role="tooltip"><b>E-stop button</b>Its own button, away from the others.</span></button>
+          <button type="button" class="hot" style="--x:53%;--y:36%;--i:3" data-part="3" aria-describedby="part-3">4<span class="tag" role="tooltip"><b>Direction buttons</b>Up, down, left and right.</span></button>
+          <button type="button" class="hot l" style="--x:75%;--y:31.5%;--i:4" data-part="4" aria-describedby="part-4">5<span class="tag" role="tooltip"><b>Joystick header</b>Where the joystick plugs in.</span></button>
         </figure>
-        <span class="note ch2 note-a">&uarr; hand-routed in KiCad, 2 layers</span>
+        <div class="burst" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><polygon points="50.0,2.0 55.6,11.4 63.5,3.9 66.2,14.5 76.0,9.6 75.5,20.5 86.3,18.6 82.8,28.9 93.7,30.1 87.4,39.0 97.5,43.2 89.0,50.0 97.5,56.8 87.4,61.0 93.7,69.9 82.8,71.1 86.3,81.4 75.5,79.5 76.0,90.4 66.2,85.5 63.5,96.1 55.6,88.6 50.0,98.0 44.4,88.6 36.5,96.1 33.8,85.5 24.0,90.4 24.5,79.5 13.7,81.4 17.2,71.1 6.3,69.9 12.6,61.0 2.5,56.8 11.0,50.0 2.5,43.2 12.6,39.0 6.3,30.1 17.2,28.9 13.7,18.6 24.5,20.5 24.0,9.6 33.8,14.5 36.5,3.9 44.4,11.4"/></svg>
+          <span>Available<b>April</b>2027</span>
+        </div>
+        <ol class="key" aria-label="What's on the board">
+          <li id="part-0" data-part="0"><b>1</b>Status LED</li>
+          <li id="part-1" data-part="1"><b>2</b>ESP32 module</li>
+          <li id="part-2" data-part="2"><b>3</b>E-stop button</li>
+          <li id="part-3" data-part="3"><b>4</b>Direction buttons</li>
+          <li id="part-4" data-part="4"><b>5</b>Joystick header</li>
+        </ol>
+        <p class="whole">On the cover: the crane&#39;s handheld remote. Two layers, hand-routed in KiCad.</p>
       </div>
     </div>
   </div>
 
   <section id="about" class="about">
     <div class="wrap">
-      <div class="page-head"><h2>About</h2><span class="pno">p. 01</span></div>
-      <p>
-        I like the power side of embedded work: the firmware that runs a converter, tuning a
-        control loop until it settles properly, and the hardware underneath it all. My favourite
-        part of a project is getting it from a sketch to something I can put a scope probe on.
-      </p>
-      <p>
-        At Leonardo DRS I wrote and tuned firmware for power conversion on TI microcontrollers,
-        checked control loops in PSIM before they touched hardware, and worked with CAN bus on
-        UPS systems for naval ships. Now I'm looking for a new-grad role in embedded, firmware,
-        or hardware engineering.
-      </p>
+      <div class="page-head"><h2>About</h2><span class="pno">From the maker</span></div>
+      <div class="cols">
+        <p>
+          I like the power side of embedded work: the firmware that runs a converter, tuning a
+          control loop until it settles properly, and the hardware underneath it all. My favourite
+          part of a project is getting it from a sketch to something I can put a scope probe on.
+        </p>
+        <p>
+          At Leonardo DRS I wrote and tuned firmware for power conversion on TI microcontrollers,
+          checked control loops in PSIM before they touched hardware, and worked with CAN bus on
+          UPS systems for naval ships. Now I'm looking for a new-grad role in embedded, firmware,
+          or hardware engineering.
+        </p>
+      </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <div class="page-head"><h2>Projects</h2><span class="pno">p. 02</span></div>
+      <div class="page-head"><h2>Projects</h2><span class="pno">6 listings</span></div>
       <div class="entries">
         <article class="entry featured" id="p-crane" data-label="Wireless Mobile Marine Cargo Crane">
-          <div class="date">Fall 2026 &middot; team of 2 &middot; in progress</div>
-          <h3><a href="projects/crane.html">Wireless Mobile Marine Cargo Crane</a></h3>
-          <p class="desc">A remote-controlled crane running FreeRTOS on a dual-core ESP32, driven from a handheld ESP32 remote whose PCB I designed.</p>
-          <table class="spec"><tr><th scope="row">MCU</th><td>ESP32, dual core</td></tr><tr><th scope="row">RTOS</th><td>FreeRTOS, pre-emptive</td></tr><tr><th scope="row">Link</th><td>ESP-NOW + watchdog</td></tr><tr><th scope="row">Board</th><td>2-layer, KiCad</td></tr></table>
-          <span class="note ch2">ESP-NOW &rarr; queue of one &rarr; newest command wins</span>
-          <figure class="taped printout entry-figure"><img src="projects/img/crane-pcb-render.jpg" width="1250" height="1000" loading="lazy" alt="3D render of the KiCad layout for the handheld ESP32 crane controller: ESP32 module, direction and e-stop buttons, joystick header"></figure>
-          <div class="more">View details &rarr;</div>
+          <span class="catno">No. 101</span>
+          <div>
+            <h3><a href="projects/crane.html">Wireless Mobile Marine Cargo Crane</a></h3>
+            <div class="date">Fall 2026 &middot; team of 2 &middot; in progress</div>
+            <p class="desc">A remote-controlled crane running FreeRTOS on a dual-core ESP32, driven from a handheld ESP32 remote whose PCB I designed.</p>
+            <span class="note">On the cover: the remote's PCB</span>
+          </div>
+          <div class="side">
+            <table class="spec"><tr><th scope="row">MCU</th><td>ESP32, dual core</td></tr><tr><th scope="row">RTOS</th><td>FreeRTOS, pre-emptive</td></tr><tr><th scope="row">Link</th><td>ESP-NOW + watchdog</td></tr><tr><th scope="row">Board</th><td>2-layer, KiCad</td></tr></table>
+            <div class="demo demo-q" data-demo="crane" aria-hidden="true"><div class="in"></div><span class="arrow">-&gt;</span><div class="slot">&nbsp;</div><span class="lbl">demo &middot; queue of one, newest wins</span></div>
+            <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+          </div>
         </article>
-        <article class="entry featured" id="p-robo" data-label="Robo Heist Challenge">
-          <div class="date">Winter 2025 &middot; 2nd prize</div>
+        <article class="entry wide" id="p-robo" data-label="Robo Heist Challenge">
+          <span class="catno">No. 102</span>
+          <div class="main">
           <h3><a href="projects/robo-heist.html">Robo Heist Challenge</a></h3>
+          <div class="date">Winter 2025 &middot; team project &middot; 2nd prize</div>
           <p class="desc">Our team&#39;s autonomous robot worked through a secured arena, past simulated RFID and laser-tripwire security, and took 2nd prize.</p>
           <table class="spec"><tr><th scope="row">Brains</th><td>Arduino + Raspberry Pi Pico</td></tr><tr><th scope="row">Sensors</th><td>ultrasonic, encoders</td></tr><tr><th scope="row">Result</th><td>2nd prize</td></tr></table>
-          <span class="note ch2">2nd prize, Group 19 &#10003;</span>
-          <figure class="taped photo tilt-left entry-figure"><img src="projects/img/robo-heist-team.jpg" width="1600" height="1067" loading="lazy" alt="Group 19 holding their 2nd prize certificates at the ECED 3901 Peter Gregson Design Challenge, March 2025"></figure>
-          <div class="more">View details &rarr;</div>
+          <span class="note">2nd prize, Group 19</span>
+          <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+          </div>
+          <div class="side">
+            <figure class="entry-figure"><img src="projects/img/robo-heist-team.jpg" width="1600" height="1067" loading="lazy" alt="Group 19 holding their 2nd prize certificates at the ECED 3901 Peter Gregson Design Challenge, March 2025"></figure>
+          </div>
         </article>
         <article class="entry" id="p-xm23" data-label="XM23 CPU Emulator">
-          <div class="date">Winter 2025</div>
+          <span class="catno">No. 103</span>
           <h3><a href="projects/xm23.html">XM23 CPU Emulator</a></h3>
+          <div class="date">Winter 2025</div>
           <p class="desc">A 16-bit CPU emulator in C with interrupts, memory-mapped devices, a configurable cache and a debugger.</p>
           <table class="spec"><tr><th scope="row">Language</th><td>C, ~4,800 lines</td></tr><tr><th scope="row">ISA</th><td>XM23, 16-bit</td></tr><tr><th scope="row">Extras</th><td>cache simulator, debugger</td></tr></table>
+          <div class="demo demo-cpu" data-demo="cpu" aria-hidden="true"><span class="lbl">demo</span></div>
           <span class="note">nested interrupts + tail-chaining, in C</span>
-          
-          <div class="more">View details &rarr;</div>
+          <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
         </article>
         <article class="entry" id="p-lice" data-label="Lunar Ice Cave Explorer (LICE)">
-          <div class="date">Fall 2024</div>
+          <span class="catno">No. 104</span>
           <h3><a href="projects/lice.html">Lunar Ice Cave Explorer (LICE)</a></h3>
+          <div class="date">Fall 2024</div>
           <p class="desc">Autonomous rover software in C that plans paths and avoids obstacles in a simulated lunar ice cave.</p>
           <table class="spec"><tr><th scope="row">Language</th><td>C</td></tr><tr><th scope="row">Display</th><td>VT100 terminal</td></tr><tr><th scope="row">Focus</th><td>pathfinding, obstacle avoidance</td></tr></table>
+          <div class="demo demo-vt" data-demo="vt" aria-hidden="true"><span class="lbl">demo</span></div>
           <span class="note">all drawn with VT100 escape codes</span>
-          
-          <div class="more">View details &rarr;</div>
+          <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
         </article>
         <article class="entry" id="p-coral" data-label="Underwater Coral Monitoring Station">
-          <div class="date">Winter 2024</div>
+          <span class="catno">No. 105</span>
           <h3><a href="projects/coral.html">Underwater Coral Monitoring Station</a></h3>
+          <div class="date">Winter 2024</div>
           <p class="desc">A reef monitoring station with temperature, pH and turbidity sensors in a waterproof 3D-printed housing, logging data and sending it out wirelessly.</p>
           <table class="spec"><tr><th scope="row">Sensors</th><td>temperature, pH, turbidity</td></tr><tr><th scope="row">Data</th><td>MCU logging, sent wirelessly</td></tr><tr><th scope="row">Housing</th><td>3D-printed, waterproof</td></tr></table>
-          <span class="note">temp &middot; pH &middot; turbidity &rarr; logged + sent wirelessly</span>
-          
-          <div class="more">View details &rarr;</div>
+          <div class="demo demo-bars" data-demo="bars" aria-hidden="true"><div><span>temp</span><i></i></div><div><span>pH</span><i></i></div><div><span>turbidity</span><i></i></div><span class="lbl">demo values</span></div>
+          <span class="note">temp &middot; pH &middot; turbidity &rarr; logged + sent</span>
+          <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
         </article>
         <article class="entry" id="p-caldb" data-label="Calibration &amp; Test Bench Database">
-          <div class="date">Fall 2026 &middot; team of 3</div>
+          <span class="catno">No. 106</span>
           <h3><a href="projects/calibration-db.html">Calibration &amp; Test Bench Database</a></h3>
+          <div class="date">Fall 2026 &middot; team of 3</div>
           <p class="desc">An Access database for an electronics test floor that works out which instruments are safe to use and which test benches are ready, from calibration, repair and location records.</p>
           <table class="spec"><tr><th scope="row">Tool</th><td>Microsoft Access</td></tr><tr><th scope="row">Schema</th><td>8 tables, 4NF</td></tr><tr><th scope="row">My part</th><td>problem, schema, testing</td></tr></table>
-          <span class="note">on the bench &ne; usable &rarr; TB-02 Not Ready</span>
-          
-          <div class="more">View details &rarr;</div>
+          <div class="demo demo-db" data-demo="db" aria-hidden="true"><span class="lbl">demo data</span></div>
+          <span class="note">on the bench &ne; usable</span>
+          <div class="more">View details <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
         </article>
       </div>
     </div>
@@ -134,13 +169,13 @@
 
   <section id="experience">
     <div class="wrap">
-      <div class="page-head"><h2>Experience</h2><span class="pno">p. 03</span></div>
+      <div class="page-head"><h2>Experience</h2><span class="pno">Field history</span></div>
       <div class="log">
 
         <div class="log-item" id="x-drs" data-label="Leonardo DRS co-op">
-          <div class="date">Jan 2026 &ndash; Sep 2026<br>Bedford, NS</div>
+          <div class="date">Jan 2026 &ndash; Sep 2026<span>Bedford, NS</span></div>
           <div>
-            <h3>Electrical Engineering Co-op (Naval Engineering) | Leonardo DRS</h3>
+            <h3>Electrical Engineering Co-op (Naval Engineering)<small>Leonardo DRS</small></h3>
             <ul>
               <li>Developed and tuned firmware for power conversion systems on TI MCUs (Code Composer Studio), including PI gain tuning for stability and transient response.</li>
               <li>Simulated control loops and power stages in PSIM before hardware implementation.</li>
@@ -151,26 +186,26 @@
         </div>
 
         <div class="log-item">
-          <div class="date">Sep 2023 &ndash; Apr 2026<br>Dalhousie University</div>
+          <div class="date">Sep 2023 &ndash; Apr 2026<span>Dalhousie University</span></div>
           <div>
-            <h3>Marker &amp; Teaching Assistant | Technical Communication</h3>
+            <h3>Marker &amp; Teaching Assistant<small>Technical Communication</small></h3>
             <p>Graded engineering technical reports and presentations, and coached students on professional technical writing.</p>
           </div>
         </div>
 
         <div class="log-item" id="x-npl" data-label="CSIR NPL internship">
-          <div class="date">Jun 2024 &ndash; Jul 2024<br>Delhi, India</div>
+          <div class="date">Jun 2024 &ndash; Jul 2024<span>Delhi, India</span></div>
           <div>
-            <h3>Lab Intern, Bio-Technology Lab | CSIR National Physical Laboratory</h3>
+            <h3>Lab Intern, Bio-Technology Lab<small>CSIR National Physical Laboratory</small></h3>
             <p>Electrical safety testing of medical equipment to IEC 60601. I also built a Python model that predicts EKG protective earth resistance from temperature and humidity, with 85% accuracy on 15,000+ data points.</p>
-            <span class="note ch2">85% accuracy on 15,000+ data points</span>
+            <span class="note">85% accuracy on 15,000+ data points</span>
           </div>
         </div>
 
         <div class="log-item">
-          <div class="date">Sep 2022 &ndash; Apr 2027<br>Halifax, NS</div>
+          <div class="date">Sep 2022 &ndash; Apr 2027<span>Halifax, NS</span></div>
           <div>
-            <h3>B.Eng. Computer Engineering | Dalhousie University</h3>
+            <h3>B.Eng. Computer Engineering<small>Dalhousie University</small></h3>
             <p>Coursework in power systems, control systems, embedded systems, signal processing, and digital circuits.</p>
           </div>
         </div>
@@ -181,27 +216,29 @@
 
   <section id="skills">
     <div class="wrap">
-      <div class="page-head"><h2>Skills &amp; tools</h2><span class="pno">p. 04</span></div>
-      <p class="skill-hint">Click a skill with an &#8599; to see what I actually did with it.</p>
-      <div class="skill-group">
-        <h3>Firmware &amp; microcontrollers</h3>
-        <div class="skills">
-          <span>C / C++</span><span>FreeRTOS</span><span>TI MCUs / CCS</span><span>STM32</span>
-          <span>ESP32</span><span>Atmel / Arduino</span><span>PI/PID Control</span><span>Assembly</span>
+      <div class="page-head"><h2>Skills &amp; tools</h2><span class="pno">Parts bin</span></div>
+      <p class="skill-hint">Open a part marked <b>+</b> to see what I actually did with it.</p>
+      <div class="bins">
+        <div class="skill-group">
+          <h3>Firmware &amp; microcontrollers</h3>
+          <div class="skills">
+            <span>C / C++</span><span>FreeRTOS</span><span>TI MCUs / CCS</span><span>STM32</span>
+            <span>ESP32</span><span>Atmel / Arduino</span><span>PI/PID Control</span><span>Assembly</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3>Hardware &amp; interfaces</h3>
-        <div class="skills">
-          <span>KiCad PCB Design</span><span>Power Electronics</span><span>CAN bus</span><span>UART / I2C</span>
-          <span>PWM / H-Bridge</span><span>ESP-NOW</span><span>Oscilloscopes &amp; Logic Analyzers</span>
+        <div class="skill-group">
+          <h3>Hardware &amp; interfaces</h3>
+          <div class="skills">
+            <span>KiCad PCB Design</span><span>Power Electronics</span><span>CAN bus</span><span>UART / I2C</span>
+            <span>PWM / H-Bridge</span><span>ESP-NOW</span><span>Oscilloscopes &amp; Logic Analyzers</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3>Software &amp; simulation</h3>
-        <div class="skills">
-          <span>PSIM</span><span>MATLAB / Simulink</span><span>Python</span><span>Linux</span>
-          <span>Git</span><span>SolidWorks</span>
+        <div class="skill-group">
+          <h3>Software &amp; simulation</h3>
+          <div class="skills">
+            <span>PSIM</span><span>MATLAB / Simulink</span><span>Python</span><span>Linux</span>
+            <span>Git</span><span>SolidWorks</span>
+          </div>
         </div>
       </div>
       <div class="skill-result" id="skill-result" role="status" aria-live="polite" hidden></div>
@@ -210,16 +247,32 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="page-head"><h2>Get in touch</h2><span class="pno">p. 05</span></div>
-      <p>
-        I'm open to new-grad roles in embedded, firmware, and hardware engineering, as well as
-        collaborations and conversations about embedded systems or power electronics.
-      </p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:kanavtyagi.172@gmail.com" data-goatcounter-click="email-click" data-goatcounter-title="Email button">Email me</a>
-        <a class="btn" href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-contact" data-goatcounter-title="Resume download (contact)">Resume (PDF)</a>
-        <a class="btn" href="https://github.com/KanavTyagi" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/kanav-tyagi" target="_blank" rel="noopener" data-goatcounter-click="linkedin-click" data-goatcounter-title="LinkedIn button">LinkedIn</a>
+      <div class="page-head"><h2>Get in touch</h2><span class="pno">Order desk</span></div>
+      <div class="order-desk">
+        <div>
+          <p>
+            I'm open to new-grad roles in embedded, firmware, and hardware engineering, as well as
+            collaborations and conversations about embedded systems or power electronics.
+          </p>
+          <div class="btns">
+            <a class="btn primary" href="Kanav_Tyagi_Resume.pdf" download data-goatcounter-click="resume-download-contact" data-goatcounter-title="Resume download (contact)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 17.5h14"/></svg>Resume (PDF)</a>
+            <a class="btn" href="https://github.com/KanavTyagi" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/kanav-tyagi" target="_blank" rel="noopener" data-goatcounter-click="linkedin-click" data-goatcounter-title="LinkedIn button">LinkedIn</a>
+          </div>
+        </div>
+        <form class="slip" id="slip" action="mailto:kanavtyagi.172@gmail.com" method="get">
+          <h3>Order form</h3>
+          <p class="sub">Model KT-2027 &middot; tick what you're after, then send.</p>
+          <fieldset>
+            <legend>What would you like to talk about?</legend>
+            <label><input type="checkbox" name="want" value="A new-grad role in embedded, firmware or hardware" checked><span>A new-grad role in embedded, firmware or hardware</span></label>
+            <label><input type="checkbox" name="want" value="A conversation about embedded systems or power electronics"><span>A conversation about embedded systems or power electronics</span></label>
+            <label><input type="checkbox" name="want" value="A collaboration on a project"><span>A collaboration on a project</span></label>
+          </fieldset>
+          <div class="total"><span>Items</span><output id="slip-count" for="slip">1</output></div>
+          <a class="btn primary" id="slip-send" href="mailto:kanavtyagi.172@gmail.com" data-goatcounter-click="email-click" data-goatcounter-title="Email button">Email me</a>
+          <p class="fine">Opens your email app with the order filled in. Or write to kanavtyagi.172@gmail.com.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -228,16 +281,19 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    &copy; 2026 Kanav Tyagi. Plain HTML and CSS: 0 dependencies, 0 warnings.
+    <span><b>Catalog No. 27</b> &middot; &copy; 2026 Kanav Tyagi</span>
+    <span>Plain HTML and CSS: 0 dependencies, 0 warnings.</span>
   </div>
 </footer>
 
 <script>
-  console.log("%c[  OK  ] boot complete", "color:#1f5fbf;font-family:monospace;font-weight:bold");
+  console.log("%c[  OK  ] boot complete", "color:#1532c4;font-family:monospace;font-weight:bold");
   console.log("%cReading the source? Same. Say hi at kanavtyagi.172@gmail.com", "font-family:monospace");
 </script>
 <script>
 (function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Active section highlighting + scroll progress
   var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
@@ -260,6 +316,116 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
+
+  // ===== Cover hotspots =====
+  var hots = Array.prototype.slice.call(document.querySelectorAll('.hot'));
+  var keys = Array.prototype.slice.call(document.querySelectorAll('.key li[data-part]'));
+  var leads = Array.prototype.slice.call(document.querySelectorAll('.leaders polyline'));
+  function mark(n) {
+    hots.forEach(function (h) { h.classList.toggle('on', h.dataset.part === n); });
+    keys.forEach(function (k) { k.classList.toggle('on', k.dataset.part === n); });
+    leads.forEach(function (l) { l.classList.toggle('on', l.dataset.part === n); });
+  }
+  hots.forEach(function (h) {
+    h.addEventListener('mouseenter', function () { mark(h.dataset.part); });
+    h.addEventListener('mouseleave', function () { mark(null); });
+    h.addEventListener('click', function () { mark(h.dataset.part); });
+  });
+  keys.forEach(function (k) {
+    k.addEventListener('mouseenter', function () { mark(k.dataset.part); });
+    k.addEventListener('mouseleave', function () { mark(null); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.hot, .key')) mark(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mark(null); });
+
+  // ===== Listing demos (attract mode) =====
+  var demos = {
+    crane: function (el) {
+      var cmds = ['FWD', 'LEFT', 'LIFT', 'PIVOT', 'STOP', 'REV', 'RIGHT', 'LOWER'], i = 2;
+      var inbox = el.querySelector('.in'), slot = el.querySelector('.slot');
+      return function () {
+        inbox.innerHTML = '';
+        var burst = 1 + (i % 3);
+        for (var k = 0; k < burst; k++) {
+          var p = document.createElement('span');
+          p.className = 'pkt' + (k < burst - 1 ? ' drop' : '');
+          p.textContent = cmds[(i + k) % cmds.length];
+          inbox.appendChild(p);
+        }
+        slot.textContent = cmds[(i + burst - 1) % cmds.length];
+        slot.classList.remove('tick'); void slot.offsetWidth; slot.classList.add('tick');
+        i += burst;
+      };
+    },
+    cpu: function (el) {
+      var prog = [['0100', 'MOVL', 'R0,#$10'], ['0102', 'MOVH', 'R0,#$00'], ['0104', 'LD', 'R1,R0+'], ['0106', 'ADD', 'R2,R1'], ['0108', 'CMP', 'R1,#0'], ['010A', 'BNE', '$0104']];
+      var i = 0, out = document.createElement('div'); el.prepend(out);
+      return function () {
+        var rows = [];
+        for (var k = 0; k < 3; k++) {
+          var r = prog[(i + k) % prog.length];
+          rows.push((k === 0 ? '<span class="pc">PC &gt; ' : '     ') + r[0] + (k === 0 ? '</span>' : '') + '  <span class="op">' + r[1] + '</span> ' + r[2]);
+        }
+        out.innerHTML = rows.join('\n');
+        i++;
+      };
+    },
+    vt: function (el) {
+      var map = ['##########################', '#  .   #       *    ##   #', '#  ##  #  ###     #      #', '#   #     #   ##  #  *   #', '##########################'];
+      var path = [[1,1],[1,2],[1,3],[2,3],[3,3],[3,4],[3,5],[2,5],[1,5],[1,6],[1,7],[1,8],[2,8],[3,8],[3,9],[3,10],[3,11],[2,11],[1,11],[1,12],[1,13],[1,14],[1,15],[2,15],[2,16],[2,17],[1,17],[1,18],[1,19],[2,19],[3,19],[3,20],[3,21],[2,21],[2,22],[2,23],[2,24]];
+      var i = 0, out = document.createElement('div'); el.prepend(out);
+      return function () {
+        var p = path[i % path.length];
+        out.innerHTML = map.map(function (row, y) {
+          if (y !== p[0]) return row;
+          return row.slice(0, p[1]) + '<span class="r">@</span>' + row.slice(p[1] + 1);
+        }).join('\n');
+        i++;
+      };
+    },
+    bars: function (el) {
+      var bars = el.querySelectorAll('i');
+      return function () { bars.forEach(function (b) { b.style.height = (30 + Math.random() * 55).toFixed(0) + '%'; }); };
+    },
+    db: function (el) {
+      var frames = [
+        ['SCOPE-03  cal ok     <span class="ok">usable</span>', 'DMM-11    cal ok     <span class="ok">usable</span>', 'TB-02     ........'],
+        ['SCOPE-03  cal ok     <span class="ok">usable</span>', 'DMM-11    <span class="bad">overdue</span>    <span class="bad">not usable</span>', 'TB-02     ........'],
+        ['SCOPE-03  cal ok     <span class="ok">usable</span>', 'DMM-11    <span class="bad">overdue</span>    <span class="bad">not usable</span>', 'TB-02     <span class="bad">Not Ready</span>']
+      ];
+      var i = 0, out = document.createElement('div'); el.prepend(out);
+      return function () { out.innerHTML = frames[i % frames.length].join('\n'); i++; };
+    }
+  };
+  var rates = { crane: 1300, cpu: 900, vt: 260, bars: 1200, db: 1400 };
+  document.querySelectorAll('.demo[data-demo]').forEach(function (el) {
+    var kind = el.dataset.demo, step = demos[kind](el), timer = null;
+    step();
+    if (kind === 'crane') { /* first frame shown */ }
+    if (reduce) return;
+    var trip = null;
+    function start() { if (!timer) timer = setInterval(step, rates[kind]); }
+    function stop() { clearInterval(timer); timer = null; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); }); }, { threshold: 0.3 }).observe(el);
+    } else { start(); }
+  });
+
+  // ===== Order slip: builds the email =====
+  var slip = document.getElementById('slip');
+  var send = document.getElementById('slip-send');
+  var count = document.getElementById('slip-count');
+  function compose() {
+    var picked = Array.prototype.slice.call(slip.querySelectorAll('input:checked')).map(function (c) { return c.value; });
+    count.textContent = picked.length;
+    var subject = 'Catalog order: Model KT-2027';
+    var body = 'Hi Kanav,\n\nI found your catalog and I\'m interested in:\n' +
+      (picked.length ? picked.map(function (p) { return '  - ' + p; }).join('\n') : '  - (just saying hi)') + '\n\n';
+    send.href = 'mailto:kanavtyagi.172@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  slip.addEventListener('change', compose);
+  slip.addEventListener('submit', function (e) { e.preventDefault(); send.click(); });
+  compose();
 
   // ===== Skill evidence =====
   // Each skill maps to a list of things I did with it.
@@ -363,7 +529,7 @@
       if (wasOn) return;
       btn.setAttribute('aria-pressed', 'true');
       var name = btn.textContent;
-      var html = '<strong>What I did with ' + esc(name) + '</strong> <button type="button" class="clear">clear</button><ul>';
+      var html = '<strong>What I did with ' + esc(name) + '</strong> <button type="button" class="clear">close</button><ul>';
       SKILLS[name].forEach(function (it) {
         var el = it.ref && document.getElementById(it.ref);
         if (el) el.classList.add('match');
@@ -376,7 +542,7 @@
       openBtn = btn;
       place(btn);
       var r = result.getBoundingClientRect();
-      if (r.bottom > window.innerHeight || r.top < 70) result.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (r.bottom > window.innerHeight || r.top < 70) result.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({ path: 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: 'Skill filter: ' + name, event: true });
       }

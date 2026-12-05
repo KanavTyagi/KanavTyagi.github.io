@@ -19,10 +19,9 @@ ALLOWED_HOSTS = {"gc.zgo.at", "kanavtyagi.goatcounter.com", "www.youtube.com", "
 EVENTS = {"resume-download-nav", "resume-download-hero", "resume-download-contact",
           "resume-download-project", "email-click", "linkedin-click", "robo-heist-video"}
 IDS = ["p-crane", "p-xm23", "p-robo", "p-lice", "p-coral", "x-drs", "x-npl"]
-TOKENS = {"--page": "#eef2ea", "--grid": "#d6e0cd", "--ink": "#1d2124", "--ink-muted": "#474f56",
-          "--ink-faint": "#5c646b", "--ch1": "#1f5fbf", "--ch2": "#c42b2b", "--rule": "#bfcab4",
-          "--entry": "rgba(255,255,255,.6)", "--tape": "rgba(205,140,50,.55)", "--frame": "#ffffff"}
-FONT_FILES = ["plex-condensed-600", "plex-condensed-700", "caveat-500", "plex-sans", "plex-mono-400", "plex-mono-600"]  # plex-sans is variable (400-600)
+TOKENS = {"--paper": "#f6f7f4", "--sheet": "#ffffff", "--ink": "#121212", "--ink-muted": "#3f4248",
+          "--ink-faint": "#595d64", "--blue": "#1532c4", "--yellow": "#ffd21a"}
+FONT_FILES = ["archivo-var", "franklin", "franklin-italic"]  # all variable fonts
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -103,7 +102,7 @@ def test_only_allowed_external_hosts():
     return "; ".join(bad) or None
 
 
-def test_pages_use_notebook_css():
+def test_pages_use_catalog_css():
     bad = []
     for page in PAGES:
         d = dom(page)
@@ -116,7 +115,7 @@ def test_pages_use_notebook_css():
             continue
         href = links[0].attrs.get("href", "")
         target = (ROOT / href.lstrip("/")) if href.startswith("/") else (ROOT / page).parent / href
-        if target.resolve() != (ROOT / "notebook.css").resolve():
+        if target.resolve() != (ROOT / "catalog.css").resolve():
             bad.append(f"{page}: links {href}")
     return "; ".join(bad) or None
 
@@ -266,18 +265,20 @@ def test_font_faces_swap_and_fallbacks():
         return f"{len(faces)} @font-face rules in fonts.css (want {len(FONT_FILES)})"
     if any("font-display: swap" not in f for f in faces):
         return "an @font-face lacks font-display: swap"
-    css = read("notebook.css")
-    decls = re.findall(r"font-family\s*:\s*([^;}]+)", css)
+    css = read("catalog.css")
+    decls = re.findall(r"font-family\s*:\s*([^;}]+)", css) + re.findall(r"--(?:display|text)\s*:\s*([^;}]+)", css)
     if not decls:
-        return "no font-family in notebook.css"
-    bad = [d for d in decls if not re.search(r"\b(serif|sans-serif|monospace|cursive)\s*$", d.strip())]
+        return "no font-family in catalog.css"
+    # var(--display) / var(--text) are allowed: the variables themselves are checked for a generic fallback.
+    bad = [d for d in decls if not re.search(r"\b(serif|sans-serif|monospace|cursive)\s*$", d.strip())
+           and not re.fullmatch(r"var\(--(display|text)\)", d.strip())]
     return f"no generic fallback: {bad}" if bad else None
 
 
 # ---------------- Task 3 ----------------
 
 def _tokens():
-    css = read("notebook.css")
+    css = read("catalog.css")
     m = re.search(r":root\s*{([^}]*)}", css)
     return dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", m.group(1))) if m else {}
 
@@ -297,9 +298,10 @@ def _lum(hexv):
 
 def test_no_old_palette():
     bad = []
-    for f in PAGES + ["notebook.css"]:
+    for f in PAGES + ["catalog.css"]:
         t = read(f).lower()
-        for old in ("#1b1a18", "#f08a6c", "#131518", "19, 21, 24", "--coral", "--blue", "note coral", "note blue", "240, 138, 108", "27, 26, 24"):
+        for old in ("#1b1a18", "#f08a6c", "#131518", "19, 21, 24", "--coral", "note coral", "note blue", "240, 138, 108", "27, 26, 24",
+                    "#eef2ea", "#d6e0cd", "--ch1", "--ch2", "notebook.css", "caveat"):
             if old in t:
                 bad.append(f"{f}: {old}")
     return "; ".join(bad) or None
@@ -307,11 +309,11 @@ def test_no_old_palette():
 
 def test_text_contrast():
     t = _tokens()
-    if "--page" not in t:
-        return "no --page token"
-    bg = _lum(t["--page"].strip())
+    if "--paper" not in t:
+        return "no --paper token"
+    bg = _lum(t["--paper"].strip())
     bad = []
-    for k in ("--ink", "--ink-muted", "--ink-faint", "--ch1", "--ch2"):
+    for k in ("--ink", "--ink-muted", "--ink-faint", "--blue"):
         if k not in t:
             bad.append(f"{k} missing")
             continue
@@ -323,19 +325,21 @@ def test_text_contrast():
 
 
 def test_focus_visible_rule():
-    return None if ":focus-visible" in read("notebook.css") else "no :focus-visible rule"
+    return None if ":focus-visible" in read("catalog.css") else "no :focus-visible rule"
 
 
 def test_reduced_motion():
-    return None if re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)", read("notebook.css")) else "no reduced-motion block"
+    return None if re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)", read("catalog.css")) else "no reduced-motion block"
 
 
 def test_note_rotation_limit():
-    css = read("notebook.css")
+    css = read("catalog.css")
     if not css:
-        return "notebook.css missing"
-    bad = [a for a in re.findall(r"rotate\(\s*(-?[\d.]+)deg", css) if abs(float(a)) > 3]
-    return f"rotations over 3deg: {bad}" if bad else None
+        return "catalog.css missing"
+    # Flags (.note) stay nearly level so they read; decorative parts (the burst) may tilt more.
+    notes = "".join(re.findall(r"\.note[^{]*{([^}]*)}", css))
+    bad = [a for a in re.findall(r"rotate\(\s*(-?[\d.]+)deg", notes) if abs(float(a)) > 3]
+    return f".note rotations over 3deg: {bad}" if bad else None
 
 
 def main():

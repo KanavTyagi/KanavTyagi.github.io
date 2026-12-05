@@ -42,7 +42,7 @@ The second thing visitors should remember: he enjoys building real hardware, and
 
 - **Stack:** static HTML and CSS, plus a small amount of plain JavaScript. There is no build step and no dependencies. Hosting is GitHub Pages (legacy Jekyll build from the `main` root). Repo: `KanavTyagi/KanavTyagi.github.io`.
 - **Analytics:** GoatCounter is the only analytics. Clicks are tracked through `data-goatcounter-click` events on the resume, email, LinkedIn, and video links.
-- **Pages:** the home page, five project detail pages, and the 404 page.
+- **Pages:** the home page, six project detail pages, and the 404 page.
 - **Home page features:** clickable skill pills that show what he did with each skill and link to the evidence.
 - **Before merging:** run `python tools/check_site.py --release`. The `docs/`, `tools/`, and `.superpowers/` folders are kept off the live site through `_config.yml`.
 - **Changes are tested on a branch first.** Nothing goes to `main` (live) without Kanav's explicit go-ahead.
@@ -59,7 +59,7 @@ The second thing visitors should remember: he enjoys building real hardware, and
   - Team projects are labelled as team projects. Robo Heist was a team project (Group 19).
   - The coral station PCB was designed by someone else. Never say he designed or tested it.
   - The crane was a team of two. Kanav's parts: he led the wireless communication and the initial FreeRTOS setup, and did the PCB design and the DC motor drive. His partner did the 3D design and implemented the limit-switch code. Never credit the limit-switch interrupts or the 3D-printed parts to Kanav.
-- **Colour (Kanav's request):** must not resemble Claude's brand colours (warm coral on warm dark). The current theme is light, like an engineering computation pad: pale green grid paper, graphite text, blue ink as the main accent and red pen for the second notes. Kanav chose it over a dark oscilloscope theme on 2026-11-24.
+- **Colour (Kanav's request):** must not resemble Claude's brand colours (warm coral on warm dark). On 2026-12-04 Kanav asked for a look that is "fun yet professional" (things to play with, motion) and chose "The Parts Catalog": a 1970s electronics parts catalog on bright newsprint, black ink, process blue and process yellow. It replaced the light engineering computation pad (green grid paper) he chose on 2026-11-24.
 - **Privacy:** no phone number on the site. The public email is kanavtyagi.172@gmail.com.
 
 ## Evidence on Hand
