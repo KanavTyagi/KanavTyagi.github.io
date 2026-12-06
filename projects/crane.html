@@ -36,6 +36,24 @@
     </figure>
   </div>
 
+  <section class="block" id="demo" aria-labelledby="demo-h">
+    <div class="page-head"><h2 id="demo-h">Demo</h2><span class="pno">4:36 &middot; sound on</span></div>
+    <div class="demo-reel">
+      <figure class="shot reel">
+        <div class="frame"><video controls playsinline preload="none" width="540" height="960" poster="img/crane-demo-poster.jpg" data-goatcounter-play="crane-demo-video"><source src="video/crane-demo.mp4" type="video/mp4">Your browser can't play this video. <a href="video/crane-demo.mp4">Download the demo (MP4, 19 MB)</a>.</video></div>
+      </figure>
+      <div class="reel-notes">
+        <p>The demo I filmed of the built crane, running on the handheld ESP32 remote.</p>
+        <ul class="built">
+          <li>Driving it from the remote's buttons and joystick over the ESP-NOW link</li>
+          <li>The vertical lift and the 180&deg; swing, up close on the bench</li>
+          <li>Driving across the lab floor</li>
+        </ul>
+        <span class="note">Filmed and cut by me</span>
+      </div>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="how-h">
     <div class="page-head"><h2 id="how-h">How it works</h2></div>
     <figure class="diagram">
@@ -129,5 +147,12 @@
 </footer>
 
 <script data-goatcounter="https://kanavtyagi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  document.querySelectorAll('video[data-goatcounter-play]').forEach(function (v) {
+    v.addEventListener('play', function () {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: v.dataset.goatcounterPlay, title: 'Crane demo video', event: true });
+    }, { once: true });
+  });
+</script>
 </body>
 </html>
