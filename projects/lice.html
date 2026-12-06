@@ -42,6 +42,37 @@
     </ul>
   </section>
 
+  <section class="block" aria-labelledby="runs-h">
+    <div class="page-head"><h2 id="runs-h">Test runs</h2><span class="pno">Screen recordings</span></div>
+    <p>Recordings from our final test plan: each map was built to break the explorer in one specific way.</p>
+    <ul class="runs">
+      <li class="run">
+        <span class="run-no">Test 2</span>
+        <h3>A cave with a loop</h3>
+        <p>Depth-first search marks every cell it visits, so the rover never circles the loop. It backs out, takes the one exit and finds the ice.</p>
+        <div class="run-foot"><span class="pass">Pass</span><a class="watch" href="https://drive.google.com/file/d/1583e_3qGhupRamllJrUTey9l4105oL0a/view" target="_blank" rel="noopener" data-goatcounter-click="lice-test-video" data-goatcounter-title="LICE test 2 video"><span class="tri" aria-hidden="true"></span>Watch the run <small>Google Drive &#8599;</small></a></div>
+      </li>
+      <li class="run">
+        <span class="run-no">Test 4</span>
+        <h3>Ice one layer down</h3>
+        <p>Layer 0 has no ice. The rover explores all of it, takes the portal to layer 1 and finds the ice there.</p>
+        <div class="run-foot"><span class="pass">Pass</span><a class="watch" href="https://drive.google.com/file/d/1GMd_4jWH5ebu2ysDpOLX5tpACQE39isY/view" target="_blank" rel="noopener" data-goatcounter-click="lice-test-video" data-goatcounter-title="LICE test 4 video"><span class="tri" aria-hidden="true"></span>Watch the run <small>Google Drive &#8599;</small></a></div>
+      </li>
+      <li class="run">
+        <span class="run-no">Test 7</span>
+        <h3>Crossing a chasm</h3>
+        <p>The cave is split by a one-cell gap. The rover sees cells on the far side, deploys its bridge, pays the energy cost to cross and finds the ice.</p>
+        <div class="run-foot"><span class="pass">Pass</span><a class="watch" href="https://drive.google.com/file/d/123CJ_qraqr6IEXMPBXlTno3321_qbHcg/view" target="_blank" rel="noopener" data-goatcounter-click="lice-test-video" data-goatcounter-title="LICE test 7 video"><span class="tri" aria-hidden="true"></span>Watch the run <small>Google Drive &#8599;</small></a></div>
+      </li>
+      <li class="run">
+        <span class="run-no">Test 9</span>
+        <h3>Ice only reachable by portals</h3>
+        <p>The ice on layer 0 can't be reached directly. The rover drops to layer 1 through one portal and comes back up through another to reach it.</p>
+        <div class="run-foot"><span class="pass">Pass</span><a class="watch" href="https://drive.google.com/file/d/1kEgCjXPlwz35YdmOLcfIQg-Ka6BKa_RN/view" target="_blank" rel="noopener" data-goatcounter-click="lice-test-video" data-goatcounter-title="LICE test 9 video"><span class="tri" aria-hidden="true"></span>Watch the run <small>Google Drive &#8599;</small></a></div>
+      </li>
+    </ul>
+  </section>
+
   <section class="block">
     <div class="page-head"><h2>Tools &amp; tech</h2></div>
     <div class="tools"><span>C</span><span>VT100</span><span>Pathfinding</span><span>Data structures</span></div>

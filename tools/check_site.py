@@ -15,7 +15,8 @@ PAGES = ["index.html", "404.html"] + [f"projects/{s}.html" for s in ("crane", "x
 RELEASE = "--release" in sys.argv
 
 ALLOWED_HOSTS = {"gc.zgo.at", "kanavtyagi.goatcounter.com", "www.youtube.com", "i.ytimg.com",
-                 "github.com", "www.linkedin.com", "kanavtyagi.github.io"}
+                 "github.com", "www.linkedin.com", "kanavtyagi.github.io",
+                 "drive.google.com"}
 EVENTS = {"resume-download-nav", "resume-download-hero", "resume-download-contact",
           "resume-download-project", "email-click", "linkedin-click", "robo-heist-video"}
 IDS = ["p-crane", "p-xm23", "p-robo", "p-lice", "p-coral", "x-drs", "x-npl"]
