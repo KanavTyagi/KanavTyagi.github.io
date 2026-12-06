@@ -47,53 +47,30 @@
       </div>
 
       <div class="cover">
-        <figure class="product" id="cover-board">
-          <img src="projects/img/crane-pcb-render.jpg" width="1250" height="1000" alt="3D render of the KiCad layout for the handheld ESP32 crane controller: ESP32 module, direction and e-stop buttons, joystick header">
-          <svg class="leaders" viewBox="0 0 100 112" preserveAspectRatio="none" aria-hidden="true"><polyline data-part="0" points="16,74.5 16,101 10,108.5 10,112"/><polyline data-part="1" points="22,38 22,101 30,108.5 30,112"/><polyline data-part="2" points="29.5,83 29.5,101 50,108.5 50,112"/><polyline data-part="3" points="53,36 53,101 70,108.5 70,112"/><polyline data-part="4" points="75,31.5 75,101 90,108.5 90,112"/></svg>
-          <button type="button" class="hot" style="--x:16%;--y:74.5%;--i:0" data-part="0" aria-describedby="part-0">1<span class="tag" role="tooltip"><b>Status LED (D1)</b>Shows the remote&#39;s state.</span></button>
-          <button type="button" class="hot" style="--x:22%;--y:38%;--i:1" data-part="1" aria-describedby="part-1">2<span class="tag" role="tooltip"><b>ESP32 module (U1)</b>Runs the remote and sends commands to the crane over ESP-NOW.</span></button>
-          <button type="button" class="hot" style="--x:29.5%;--y:83%;--i:2" data-part="2" aria-describedby="part-2">3<span class="tag" role="tooltip"><b>E-stop button</b>Its own button, away from the others.</span></button>
-          <button type="button" class="hot" style="--x:53%;--y:36%;--i:3" data-part="3" aria-describedby="part-3">4<span class="tag" role="tooltip"><b>Direction buttons</b>Up, down, left and right.</span></button>
-          <button type="button" class="hot l" style="--x:75%;--y:31.5%;--i:4" data-part="4" aria-describedby="part-4">5<span class="tag" role="tooltip"><b>Joystick header</b>Where the joystick plugs in.</span></button>
+        <figure class="maker">
+          <img src="img/kanav-tyagi.jpg" width="720" height="766" fetchpriority="high" alt="Portrait of Kanav Tyagi in glasses, a maroon sweater and a collared shirt, against a blue studio backdrop">
+          <figcaption><b>The maker</b> Model KT-2027</figcaption>
         </figure>
         <div class="burst" aria-hidden="true">
           <svg viewBox="0 0 100 100"><polygon points="50.0,2.0 55.6,11.4 63.5,3.9 66.2,14.5 76.0,9.6 75.5,20.5 86.3,18.6 82.8,28.9 93.7,30.1 87.4,39.0 97.5,43.2 89.0,50.0 97.5,56.8 87.4,61.0 93.7,69.9 82.8,71.1 86.3,81.4 75.5,79.5 76.0,90.4 66.2,85.5 63.5,96.1 55.6,88.6 50.0,98.0 44.4,88.6 36.5,96.1 33.8,85.5 24.0,90.4 24.5,79.5 13.7,81.4 17.2,71.1 6.3,69.9 12.6,61.0 2.5,56.8 11.0,50.0 2.5,43.2 12.6,39.0 6.3,30.1 17.2,28.9 13.7,18.6 24.5,20.5 24.0,9.6 33.8,14.5 36.5,3.9 44.4,11.4"/></svg>
           <span>Available<b>April</b>2027</span>
         </div>
-        <ol class="key" aria-label="What's on the board">
-          <li id="part-0" data-part="0"><b>1</b>Status LED</li>
-          <li id="part-1" data-part="1"><b>2</b>ESP32 module</li>
-          <li id="part-2" data-part="2"><b>3</b>E-stop button</li>
-          <li id="part-3" data-part="3"><b>4</b>Direction buttons</li>
-          <li id="part-4" data-part="4"><b>5</b>Joystick header</li>
-        </ol>
-        <p class="whole">On the cover: the crane&#39;s handheld remote. Two layers, hand-routed in KiCad.</p>
       </div>
     </div>
-  </div>
-
-  <section id="about" class="about">
-    <div class="wrap">
-      <div class="page-head"><h2>About</h2><span class="pno">From the maker</span></div>
-      <div class="cols">
-        <figure class="maker">
-          <img src="img/kanav-tyagi.jpg" width="720" height="766" loading="lazy" alt="Portrait of Kanav Tyagi in glasses, a maroon sweater and a collared shirt, against a blue studio backdrop">
-          <figcaption><b>The maker</b> Model KT-2027</figcaption>
-        </figure>
-        <p>
+    <div class="wrap hero-about" id="about">
+      <p>
           I like the power side of embedded work: the firmware that runs a converter, tuning a
           control loop until it settles properly, and the hardware underneath it all. My favourite
           part of a project is getting it from a sketch to something I can put a scope probe on.
-        </p>
-        <p>
+      </p>
+      <p>
           At Leonardo DRS I wrote and tuned firmware for power conversion on TI microcontrollers,
           checked control loops in PSIM before they touched hardware, and worked with CAN bus on
           UPS systems for naval ships. Now I'm looking for a new-grad role in embedded, firmware,
           or hardware engineering.
-        </p>
-      </div>
+      </p>
     </div>
-  </section>
+  </div>
 
   <section id="projects">
     <div class="wrap">
@@ -105,7 +82,6 @@
             <h3><a href="projects/crane.html">Wireless Mobile Marine Cargo Crane</a></h3>
             <div class="date">Fall 2026 &middot; team of 2 &middot; in progress</div>
             <p class="desc">A remote-controlled crane running FreeRTOS on a dual-core ESP32, driven from a handheld ESP32 remote whose PCB I designed.</p>
-            <span class="note">On the cover: the remote's PCB</span>
             <a class="watch" href="projects/crane.html#demo"><span class="tri" aria-hidden="true"></span>Watch the demo <small>4:36</small></a>
           </div>
           <div class="side">
@@ -325,27 +301,6 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
-
-  // ===== Cover hotspots =====
-  var hots = Array.prototype.slice.call(document.querySelectorAll('.hot'));
-  var keys = Array.prototype.slice.call(document.querySelectorAll('.key li[data-part]'));
-  var leads = Array.prototype.slice.call(document.querySelectorAll('.leaders polyline'));
-  function mark(n) {
-    hots.forEach(function (h) { h.classList.toggle('on', h.dataset.part === n); });
-    keys.forEach(function (k) { k.classList.toggle('on', k.dataset.part === n); });
-    leads.forEach(function (l) { l.classList.toggle('on', l.dataset.part === n); });
-  }
-  hots.forEach(function (h) {
-    h.addEventListener('mouseenter', function () { mark(h.dataset.part); });
-    h.addEventListener('mouseleave', function () { mark(null); });
-    h.addEventListener('click', function () { mark(h.dataset.part); });
-  });
-  keys.forEach(function (k) {
-    k.addEventListener('mouseenter', function () { mark(k.dataset.part); });
-    k.addEventListener('mouseleave', function () { mark(null); });
-  });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.hot, .key')) mark(null); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mark(null); });
 
   // ===== Listing demos (attract mode) =====
   var demos = {

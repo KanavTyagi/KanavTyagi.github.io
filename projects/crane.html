@@ -30,8 +30,24 @@
     <div class="meta">Oct 2026 – Dec 2026 · Dalhousie University · Two-person team<span class="badge">In progress</span></div>
     <table class="spec"><tr><th scope="row">MCU</th><td>ESP32, dual core</td></tr><tr><th scope="row">RTOS</th><td>FreeRTOS, pre-emptive</td></tr><tr><th scope="row">Link</th><td>ESP-NOW + watchdog</td></tr><tr><th scope="row">Board</th><td>2-layer, KiCad</td></tr></table>
     <p class="overview">A scaled, remote-controlled mobile crane for moving cargo safely between levels. It drives on a differential-drive chassis, lifts with a vertical servo and swings on a 180° pivot, all coordinated by FreeRTOS on a dual-core ESP32 and driven from a handheld ESP32 remote.</p>
-    <figure class="shot proj-figure">
-      <div class="frame"><img src="img/crane-pcb-render.jpg" width="1250" height="1000" alt="3D render of the KiCad layout for the handheld ESP32 crane controller: ESP32 module, direction and e-stop buttons, joystick header"></div>
+    <figure class="cover board-figure">
+      <figure class="product" id="board">
+          <img src="img/crane-pcb-render.jpg" width="1250" height="1000" alt="3D render of the KiCad layout for the handheld ESP32 crane controller: ESP32 module, direction and e-stop buttons, joystick header">
+          <svg class="leaders" viewBox="0 0 100 112" preserveAspectRatio="none" aria-hidden="true"><polyline data-part="0" points="16,74.5 16,101 10,108.5 10,112"/><polyline data-part="1" points="22,38 22,101 30,108.5 30,112"/><polyline data-part="2" points="29.5,83 29.5,101 50,108.5 50,112"/><polyline data-part="3" points="53,36 53,101 70,108.5 70,112"/><polyline data-part="4" points="75,31.5 75,101 90,108.5 90,112"/></svg>
+          <button type="button" class="hot" style="--x:16%;--y:74.5%;--i:0" data-part="0" aria-describedby="part-0">1<span class="tag" role="tooltip"><b>Status LED (D1)</b>Shows the remote&#39;s state.</span></button>
+          <button type="button" class="hot" style="--x:22%;--y:38%;--i:1" data-part="1" aria-describedby="part-1">2<span class="tag" role="tooltip"><b>ESP32 module (U1)</b>Runs the remote and sends commands to the crane over ESP-NOW.</span></button>
+          <button type="button" class="hot" style="--x:29.5%;--y:83%;--i:2" data-part="2" aria-describedby="part-2">3<span class="tag" role="tooltip"><b>E-stop button</b>Its own button, away from the others.</span></button>
+          <button type="button" class="hot" style="--x:53%;--y:36%;--i:3" data-part="3" aria-describedby="part-3">4<span class="tag" role="tooltip"><b>Direction buttons</b>Up, down, left and right.</span></button>
+          <button type="button" class="hot l" style="--x:75%;--y:31.5%;--i:4" data-part="4" aria-describedby="part-4">5<span class="tag" role="tooltip"><b>Joystick header</b>Where the joystick plugs in.</span></button>
+        </figure>
+      <ol class="key" aria-label="What's on the board">
+          <li id="part-0" data-part="0"><b>1</b>Status LED</li>
+          <li id="part-1" data-part="1"><b>2</b>ESP32 module</li>
+          <li id="part-2" data-part="2"><b>3</b>E-stop button</li>
+          <li id="part-3" data-part="3"><b>4</b>Direction buttons</li>
+          <li id="part-4" data-part="4"><b>5</b>Joystick header</li>
+        </ol>
+      <p class="whole">The crane&#39;s handheld remote: two layers, hand-routed in KiCad. Hover or tap a number.</p>
       <figcaption class="caption">3D render from KiCad. off to the fab.</figcaption>
     </figure>
   </div>
@@ -145,6 +161,31 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  // ===== Board hotspots =====
+  var hots = Array.prototype.slice.call(document.querySelectorAll('.hot'));
+  var keys = Array.prototype.slice.call(document.querySelectorAll('.key li[data-part]'));
+  var leads = Array.prototype.slice.call(document.querySelectorAll('.leaders polyline'));
+  function mark(n) {
+    hots.forEach(function (h) { h.classList.toggle('on', h.dataset.part === n); });
+    keys.forEach(function (k) { k.classList.toggle('on', k.dataset.part === n); });
+    leads.forEach(function (l) { l.classList.toggle('on', l.dataset.part === n); });
+  }
+  hots.forEach(function (h) {
+    h.addEventListener('mouseenter', function () { mark(h.dataset.part); });
+    h.addEventListener('mouseleave', function () { mark(null); });
+    h.addEventListener('click', function () { mark(h.dataset.part); });
+  });
+  keys.forEach(function (k) {
+    k.addEventListener('mouseenter', function () { mark(k.dataset.part); });
+    k.addEventListener('mouseleave', function () { mark(null); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.hot, .key')) mark(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mark(null); });
+
+})();
+</script>
 <script data-goatcounter="https://kanavtyagi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
   document.querySelectorAll('video[data-goatcounter-play]').forEach(function (v) {

@@ -158,7 +158,7 @@ components:
 
 The site is printed as a 1970s electronics parts catalog. The person is the featured part, every project is a numbered listing with a spec table, and the sections are thumb-index departments. It reads like a page of newsprint run through a two-colour press: bright cool paper, black process ink for every word of prose, and two spot colours (process blue and process yellow) that appear only where a catalog would spend ink on them, in banners, tabs, flags and bursts.
 
-Density is catalog density. Listings sit in a ruled grid whose gutters are the black ink itself (4px rules), headlines are condensed black capitals, and small facts live in tabular spec tables. Character comes from catalog devices used literally: catalog-number corner tags, yellow flag notes set slightly askew, a starburst, leader-line callouts on a halftoned product shot, an order slip. Interaction is the catalog brought to life: hotspots on the cover board, attract-mode demo windows in listings, pressable parts-bin pills.
+Density is catalog density. Listings sit in a ruled grid whose gutters are the black ink itself (4px rules), headlines are condensed black capitals, and small facts live in tabular spec tables. Character comes from catalog devices used literally: catalog-number corner tags, yellow flag notes set slightly askew, a starburst, leader-line callouts on a halftoned product shot, an order slip. Interaction is the catalog brought to life: hotspots on the crane remote's board (crane page), attract-mode demo windows in listings, pressable parts-bin pills.
 
 This world replaced an earlier "engineering computation pad" theme. Nothing from that theme carries forward.
 
@@ -226,13 +226,13 @@ Self-contained screens (attract-mode demos, the 404 fault log) use a terminal da
 
 One centred container (1180px max, 32px gutters, 18px under 760px). Sections are 80px tall bands (60px on mobile) separated by 4px ink rules; the masthead is sticky at 76px (60px on mobile).
 
-The cover is a two-column grid (0.92fr / 1.08fr, 56px gap): name, model plate, headline and buttons left; the boxed product render with hotspots and burst right, followed by its numbered key in five columns.
+The cover is a two-column grid (0.92fr / 1.08fr, 56px gap): name, model plate, headline, intro and buttons left; the maker's portrait right (ink-framed, tilted -1.2deg, max 460px, with a "The maker" caption strip) with the burst on its top-right corner. The About text sits in the same cover, as two columns under a 3px ink rule. The interactive board (product render with hotspots, leader lines and a five-column key) lives on the crane project page.
 
 Listings sit on a six-column grid whose gaps are 4px of ink showing through, inside a 4px ink frame. Standard listings span two columns; the featured listing and wide listings span all six and split into two internal columns. Skill bins use the same ink-gutter grid at three columns. Experience is a ruled log: a 200px date column and a content column per row.
 
 Project pages open with a two-column hero above 980px (title, plate, meta and overview left; spec table right, bottom-aligned), then single-column blocks: figure, block diagram, task table, video link, two-up pager.
 
-**Breakpoints.** At 980px the cover, featured and wide listings, bins, about columns and order desk collapse to one column and standard listings go two-up. At 760px gutters tighten, the catalog line hides, the index tabs span the width and scroll horizontally, leader lines and hover tags hide, the key goes two-column, every listing goes full width, the log stacks, and the order slip loses its tilt.
+**Breakpoints.** At 980px the cover, featured and wide listings, bins, cover About columns and order desk collapse to one column and standard listings go two-up. At 760px gutters tighten, the catalog line hides, the index tabs span the width and scroll horizontally, leader lines and hover tags hide, the key goes two-column, every listing goes full width, the log stacks, and the order slip loses its tilt.
 
 ## Elevation & Depth
 
@@ -284,7 +284,7 @@ Short yellow call-outs: 2px ink border, label type at 0.95rem, rotated -1.5deg. 
 ### Attract-mode demo windows
 Small terminal-dark windows (92px tall, 3px ink border, monospace 0.8rem) that loop a tiny simulation of each project: a queue of one, a fetch/decode trace, a VT100 grid, sensor bars, a bench check. A small grey label sits bottom-right. They run only while on screen and hold their first frame under reduced motion.
 
-### Cover product with hotspots
+### Board with hotspots (crane page)
 The product render sits in a 4px ink frame over a halftone screen. Numbered yellow round hotspots (34px, 3px ink) pop in with a stagger; hover, focus or selection scales one to 1.12, whitens it, rings it with a pinging yellow halo, and slides out a white tag whose 3px ink leader line draws from the hotspot. Yellow SVG leader polylines run from each hotspot to a five-column numbered key below the frame, turning ink when active.
 
 ### Starburst
