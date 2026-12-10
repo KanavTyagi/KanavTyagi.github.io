@@ -64,7 +64,7 @@ The second thing visitors should remember: he enjoys building real hardware, and
 
 ## Evidence on Hand
 
-- **Crane controller board:** a 3D render made with KiCad, `projects/img/crane-pcb-render.jpg`. It comes from `RTOS/check_PCB_final/ESP32_Controller.kicad_pcb`. The board is designed but not yet built.
+- **Crane controller board:** a 3D render made with KiCad, `projects/img/crane-pcb-render.jpg`. It comes from `RTOS/check_PCB_final/ESP32_Controller.kicad_pcb`. The board has been built; the crane demo video (`projects/video/crane-demo.mp4`) shows it running.
 - **Robo Heist:**
   - team photo with the 2nd prize certificates: `projects/img/robo-heist-team.jpg`;
   - livestream of the run: https://www.youtube.com/watch?v=FZEagNN6bVo&t=23468s (the team's run starts at 6:31:08). The video does not allow embedding on other sites.
