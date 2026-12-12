@@ -27,9 +27,12 @@
     <div class="crumb"><a href="../index.html#p-caldb"><svg class="ar left" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>Back to projects</a></div>
     <h1>Calibration &amp; Test Bench Database</h1>
     <div class="plate"><span>Listing No.</span><span>106</span></div>
-    <div class="meta">Sep 2026 – Dec 2026 · Dalhousie University, IENG 3316 · Three-person team<span class="badge">In progress</span></div>
+    <div class="meta">Sep 2026 – Dec 2026 · Dalhousie University, IENG 3316 · Three-person team</div>
     <table class="spec"><tr><th scope="row">Tool</th><td>Microsoft Access</td></tr><tr><th scope="row">Schema</th><td>8 tables, 4NF</td></tr><tr><th scope="row">Logic</th><td>11 queries, data macros</td></tr><tr><th scope="row">Output</th><td>7 forms, 7 reports</td></tr></table>
     <p class="overview">A database for an electronics test floor. It tracks every oscilloscope, multimeter and power supply: when it was calibrated, whether it is waiting for repair, and which test bench it sits on. From that it works out which instruments can be used right now and whether each bench is ready before testing starts.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/KanavTyagi/calibration-test-bench-db">Get the database on GitHub</a>
+    </div>
   </div>
 
   <section class="block">
@@ -83,6 +86,23 @@
     <p>Bench TB-02 needs two power supplies, a multimeter, an electronic load and an oscilloscope, and all five are physically sitting on it. A list of what is on the bench would call it ready. The database counts only <em>usable</em> instruments of each type, finds one power supply and the oscilloscope overdue, and reports <strong>Not Ready, short by 2</strong>.</p>
   </section>
 
+  <section class="block" aria-labelledby="app-h">
+    <div class="page-head"><h2 id="app-h">Inside the application</h2></div>
+    <p>Everything starts from one menu: seven screens for entering data and seven reports that answer a specific person&rsquo;s question.</p>
+    <figure class="proj-figure screen">
+      <img src="img/caldb-main-menu.png" width="1049" height="561" loading="lazy" alt="Main menu of the Access application, with seven data entry buttons on the left and seven report buttons on the right">
+      <figcaption class="caption">the main menu</figcaption>
+    </figure>
+    <figure class="proj-figure screen">
+      <img src="img/caldb-bench-readiness.png" width="1263" height="1040" loading="lazy" alt="Test Bench Readiness report: TB-02 is Not Ready, short one DC power supply and one oscilloscope; three other benches are Ready and TB-05 has no requirements listed">
+      <figcaption class="caption">bench readiness, with shortages highlighted</figcaption>
+    </figure>
+    <figure class="proj-figure screen">
+      <img src="img/caldb-schema.png" width="1158" height="614" loading="lazy" alt="Access relationship diagram linking the eight tables: instrument, calibration, maintenance, provider, technician, bench, bench requirement and instrument assignment">
+      <figcaption class="caption">the eight tables and their relationships</figcaption>
+    </figure>
+  </section>
+
   <section class="block">
     <div class="page-head"><h2>Testing it to break it</h2></div>
     <p>We ran challenge tests aimed at the weak spots. Two of them found real problems, and each one changed the design.</p>
@@ -95,7 +115,7 @@
         <tr><th scope="row">Due yesterday, today, +30 and +31 days</th><td>Correct at every boundary</td><td>None needed</td></tr>
       </tbody>
     </table>
-    <p>Scripted checks also confirm that bad entries are rejected, valid ones save, and the queries give the expected answers on a sample data set of 24 instruments and 59 calibrations. Hand testing by the group is still under way.</p>
+    <p>Scripted checks also confirm that bad entries are rejected, valid ones save, and the queries give the expected answers on a sample data set of 24 instruments and 59 calibrations. We also checked it by hand: moving an instrument between benches, trying invalid entries and deletions, and working out TB-02&rsquo;s readiness on our own to compare with the report.</p>
   </section>
 
   <section class="block">
